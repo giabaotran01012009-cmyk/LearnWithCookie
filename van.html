@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang chủ môn học</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --ink: #14213d;
+      --mute: #5b6679;
+      --line: #cfd6e2;
+      --panel: #fff;
+      color-scheme: light dark
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root {
+        --bg: #10151f;
+        --ink: #e8ecf4;
+        --mute: #97a1b4;
+        --line: #2a3447;
+        --panel: #171e2b
+      }
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 64px
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 0 0 6px;
+      letter-spacing: -.02em
+    }
+
+    .count {
+      color: var(--mute);
+      margin: 0 0 24px
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px
+    }
+
+    input[type=search],
+    input[type=text],
+    select {
+      font: inherit;
+      padding: 9px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel);
+      color: var(--ink);
+      min-width: 0
+    }
+
+    input[type=search] {
+      flex: 1 1 220px
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      padding: 7px 12px
+    }
+
+    button:hover {
+      background: color-mix(in srgb, var(--ink) 10%, transparent)
+    }
+
+    button[aria-pressed=true] {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    button.danger {
+      border-color: #c0392b;
+      color: #c0392b
+    }
+
+    :focus-visible {
+      outline: 3px solid #1f5eff;
+      outline-offset: 2px
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px
+    }
+
+    .adminbar {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1.5px dashed var(--line);
+      border-radius: 6px;
+      margin: 12px 0
+    }
+
+    .draft {
+      display: none;
+      color: var(--mute);
+      font-size: .9rem
+    }
+
+    body.admin.hasdraft .draft {
+      display: inline
+    }
+
+    .subject {
+      background: var(--sbg);
+      color: var(--sink);
+      border-radius: 6px;
+      padding: 24px;
+      margin-top: 20px
+    }
+
+    .subject header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: baseline;
+      justify-content: space-between
+    }
+
+    .subject h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.01em
+    }
+
+    .subject button {
+      color: var(--sink);
+      border-color: var(--sink)
+    }
+
+    .subject button:hover {
+      background: color-mix(in srgb, var(--sink) 14%, transparent)
+    }
+
+    .gh {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 10px
+    }
+
+    .gh h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-bottom: 3px solid var(--sacc);
+      padding-bottom: 2px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px
+    }
+
+    .cell {
+      position: relative
+    }
+
+    .tile {
+      display: block;
+      height: 100%;
+      padding: 14px 16px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--sink) 9%, var(--sbg));
+      border-left: 5px solid var(--sacc);
+      color: inherit;
+      text-decoration: none
+    }
+
+    .tile:hover {
+      background: color-mix(in srgb, var(--sink) 17%, var(--sbg))
+    }
+
+    .tile b {
+      display: block;
+      font-weight: 700
+    }
+
+    .tile small {
+      opacity: .78
+    }
+
+    .tools {
+      display: none;
+      gap: 6px;
+      margin-top: 6px
+    }
+
+    .tools button {
+      padding: 3px 9px;
+      font-size: .85rem
+    }
+
+    .empty {
+      opacity: .75;
+      margin: 0
+    }
+
+    .none {
+      margin-top: 32px;
+      color: var(--mute)
+    }
+
+    dialog {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--ink);
+      max-width: 420px;
+      width: calc(100% - 32px);
+      padding: 20px
+    }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, .5)
+    }
+
+    dialog label {
+      display: block;
+      margin: 10px 0 4px;
+      font-weight: 500
+    }
+
+    dialog input[type=text],
+    dialog select {
+      width: 100%
+    }
+
+    dialog input[type=color] {
+      width: 100%;
+      height: 38px;
+      padding: 2px;
+      border: 1.5px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel)
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .acts {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    .task {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 24px;
+      margin-top: 20px;
+      background: var(--panel)
+    }
+
+    .task h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -.01em
+    }
+
+    .task .body {
+      min-height: 160px;
+      border: 1.5px dashed var(--line);
+      border-radius: 4px
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 22px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .btn:hover {
+      opacity: .88
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      /* canh giữa theo chiều dọc */
+      height: 100px;
+      padding: 0 36px;
+      box-sizing: border-box;
+      background-image: url(anh/0629487974d40a4969f8bf511a796a83.jpg);
+      background-size: cover;
+    }
+
+    .logo {
+   
+      
+      height: 43px;
+      width: 44px;
+      background-color: pink;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      /* canh cookie vào giữa ô hồng */
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+
+      /* bỏ các dòng đẩy vị trí cũ */
+      margin: 0;
+      position: static;}
+  </style>
+</head>
+
+<body>
+   <div class="topbar">
+    <a class="logo" href="index.html">🍪</a>
+  </div>
+  <!--ô bài tập hoặc bài giảng-->
+  <div class="wrap">
+    <div class="bar">
+      <input type="search" id="q" placeholder="Tìm bài theo tên hoặc ghi chú" aria-label="Tìm bài">
+    </div>
+  </div>
+    
+
+
+  <!--tìm kiếm-->
+  <dialog id="itemDlg">
+    <form method="dialog" id="itemForm">
+      <h3 id="itemTitle" style="margin:0">Bài mới</h3>
+      <label for="iT">Tên bài</label><input type="text" id="iT" required>
+      <label for="iF">Tên file HTML</label><input type="text" id="iF" placeholder="vd: lich-su-hk1.html" required>
+      <label for="iN">Ghi chú</label><input type="text" id="iN">
+      <label for="iG">Mục</label>
+      <select id="iG">
+        <option value="lessons">Bài học</option>
+        <option value="reviews">Bài ôn</option>
+      </select>
+      <div class="acts"><button type="button" id="itemCancel">Hủy</button><button type="submit"
+          style="background:var(--ink);color:var(--bg)">Lưu bài</button></div>
+    </form>
+  </dialog>
+  <dialog id="subjDlg">
+    <form method="dialog" id="subjForm">
+      <h3 id="subjTitle" style="margin:0">Môn mới</h3>
+      <label for="sN">Tên môn</label><input type="text" id="sN" required>
+      <div class="row">
+        <div><label for="sB">Nền</label><input type="color" id="sB"></div>
+        <div><label for="sI">Chữ</label><input type="color" id="sI"></div>
+        <div><label for="sA">Nhấn</label><input type="color" id="sA"></div>
+      </div>
+      <div class="acts"><button type="button" id="subjCancel">Hủy</button><button type="submit"
+          style="background:var(--ink);color:var(--bg)">Lưu môn</button></div>
+    </form>
+  </dialog>
+
+  <script>
+    const DEFAULT = { "subjects": [] };
+    const KEY = 'monhoc-draft', $ = s => document.querySelector(s);
+    const GROUPS = [['lessons', 'Bài học'], ['reviews', 'Bài ôn']];
+    let data, admin = false, q = '', fs = 'all', ft = 'all', hasDraft = false;
+
+    const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) { if (k === 'class') e.className = a[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), a[k]); else e.setAttribute(k, a[k]) } c.flat().filter(x => x != null && x !== false).forEach(x => e.append(x)); return e };
+    const col = (v, d) => /^#[0-9a-f]{6}$/i.test(v) ? v : d;
+    const url = f => /^\s*javascript:/i.test(f) ? '#' : f;
+
+    function normalize(d) {
+      if (!d || !Array.isArray(d.subjects)) throw new Error('Thiếu mảng "subjects"');
+      d.subjects.forEach((s, i) => {
+        s.id = s.id || 'm' + Date.now() + i; s.name = String(s.name || 'Môn chưa đặt tên');
+        s.theme = s.theme || {}; s.lessons = Array.isArray(s.lessons) ? s.lessons : []; s.reviews = Array.isArray(s.reviews) ? s.reviews : [];
+      });
+      return d;
+    }
+    async function load() {
+      try { const r = await fetch('data.json', { cache: 'no-store' }); if (r.ok) { data = normalize(await r.json()); return } } catch (e) { }
+      data = normalize(structuredClone(DEFAULT));
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); hasDraft = true } catch (e) { } render() }
+
+    function chip(label, on, fn) { return h('button', { 'aria-pressed': on, onclick: fn }, label) }
+    function render() {
+      document.body.classList.toggle('admin', admin);
+      document.body.classList.toggle('hasdraft', hasDraft);
+      const root = $('#list'); root.replaceChildren();
+      const needle = q.trim().toLowerCase(); let total = 0, shown = 0;
+      data.subjects.forEach(s => {
+        total += s.lessons.length + s.reviews.length;
+        if (fs !== 'all' && fs !== s.id) return;
+        const t = s.theme || {};
+        const groups = GROUPS.filter(g => ft === 'all' || ft === g[0]).map(g => {
+          const items = s[g[0]].map((it, i) => ({ it, i })).filter(o => !needle || (o.it.title + ' ' + (o.it.note || '')).toLowerCase().includes(needle));
+          return { key: g[0], label: g[1], items };
+        });
+        const count = groups.reduce((n, g) => n + g.items.length, 0);
+        if (needle && !count) return;
+        shown += count;
+        const sec = h('section', { class: 'subject', style: `--sbg:${col(t.bg, '#dbe7ff')};--sink:${col(t.ink, '#0f2a63')};--sacc:${col(t.accent, '#1f5eff')}` },
+          h('header', {}, h('h2', {}, s.name),
+            h('div', { class: 'tools' }, h('button', { onclick: () => editSubj(s) }, 'Sửa môn'), h('button', { onclick: () => delSubj(s) }, 'Xóa môn'))));
+        groups.forEach(g => {
+          if (needle && !g.items.length) return;
+          sec.append(h('div', { class: 'gh' }, h('h3', {}, g.label),
+            h('div', { class: 'tools' }, h('button', { onclick: () => editItem(s, g.key) }, 'Thêm bài'))));
+          sec.append(g.items.length ? h('div', { class: 'grid' }, g.items.map(o => h('div', { class: 'cell' },
+            h('a', { class: 'tile', href: url(o.it.file || '#'), target: '_blank', rel: 'noopener' }, h('b', {}, o.it.title || 'Chưa đặt tên'), o.it.note && h('small', {}, o.it.note)),
+            h('div', { class: 'tools' }, h('button', { onclick: () => editItem(s, g.key, o.i) }, 'Sửa'), h('button', { onclick: () => delItem(s, g.key, o.i) }, 'Xóa')))))
+            : h('p', { class: 'empty' }, 'Chưa có bài. Bật Quản trị để thêm bài đầu tiên.'));
+        });
+        root.append(sec);
+      });
+    }
+
+    /* Bài */
+    let cur = null;
+    function editItem(s, key, i) {
+      cur = { s, key, i }; const it = i == null ? {} : s[key][i];
+      $('#itemTitle').textContent = i == null ? `Thêm bài vào ${s.name}` : 'Sửa bài';
+      $('#iT').value = it.title || ''; $('#iF').value = it.file || ''; $('#iN').value = it.note || ''; $('#iG').value = key;
+      $('#itemDlg').showModal();
+    }
+    $('#itemForm').addEventListener('submit', () => {
+      const { s, key, i } = cur, it = { title: $('#iT').value.trim(), file: $('#iF').value.trim(), note: $('#iN').value.trim() }, nk = $('#iG').value;
+      if (i == null) s[nk].push(it); else if (nk === key) s[key][i] = it; else { s[key].splice(i, 1); s[nk].push(it) }
+      save();
+    });
+    $('#itemCancel').onclick = () => $('#itemDlg').close();
+    function delItem(s, key, i) { if (confirm(`Xóa bài "${s[key][i].title}"?`)) { s[key].splice(i, 1); save() } }
+
+    /* Môn */
+    let curS = null;
+    function editSubj(s) {
+      curS = s || null; const t = (s && s.theme) || {};
+      $('#subjTitle').textContent = s ? 'Sửa môn' : 'Môn mới';
+      $('#sN').value = s ? s.name : ''; $('#sB').value = col(t.bg, '#dbe7ff'); $('#sI').value = col(t.ink, '#0f2a63'); $('#sA').value = col(t.accent, '#1f5eff');
+      $('#subjDlg').showModal();
+    }
+    $('#subjForm').addEventListener('submit', () => {
+      const theme = { bg: $('#sB').value, ink: $('#sI').value, accent: $('#sA').value }, name = $('#sN').value.trim();
+      if (curS) { curS.name = name; curS.theme = theme }
+      else data.subjects.push({ id: 'm' + Date.now(), name, theme, lessons: [], reviews: [] });
+      save();
+    });
+    $('#subjCancel').onclick = () => $('#subjDlg').close();
+    function delSubj(s) { if (confirm(`Xóa môn "${s.name}" cùng mọi bài trong môn?`)) { data.subjects = data.subjects.filter(x => x !== s); if (fs === s.id) fs = 'all'; save() } }
+
+    /* Điều khiển chung */
+    $('#q').addEventListener('input', e => { q = e.target.value; render() });
+    load().then(render);
+  </script>
+</body>
+
+</html>
