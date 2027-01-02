@@ -302,6 +302,8 @@
       margin-top: 20px;
       background: var(--panel);
       display : flex
+      flex-decoration:column;
+      gap: 12px;
     }
       
 
@@ -373,8 +375,13 @@
       <input type="search" id="q" placeholder="Tìm bài theo tên hoặc ghi chú" aria-label="Tìm bài">
     </div>
     <section class="task" aria-labelledby="taskH">
+      <div class="task">
       <h2 id="taskH">Danh sách tài liệu</h2>
-      <a class="tasks" href="tailieumon/ly-thuyet-html.docx">Tài liệu Tin Học (HTML)</a>
+        <div class="tasks">
+          <h1>Tin Học</h1>
+          <a href="tailieumon/ly-thuyet-html.docx">Tài liệu Tin Học (HTML)</a>
+        </div>
+    
       
     </section>
     <main id="list"></main>
